@@ -1,0 +1,25 @@
+Managing Containers
+- docker ps — List all currently running containers.
+- docker ps -a — List all containers (both running and stopped).
+- docker run -d -p 8080:80 --name my_app nginx — Create and start a container in the background (-d), map host port 8080 to container port 80 (-p), and assign a custom name (--name).
+- docker stop <container_id> — Gracefully stop a running container.
+- docker start <container_id> — Start a stopped container.
+- docker restart <container_id> — Restart a container.
+- docker rm <container_id> — Delete a stopped container. Add -f to force-delete a running one.
+Managing Images
+- docker images — List all downloaded images on your system.
+- docker pull <image_name>:<tag> — Download an image from Docker Hub (e.g., ubuntu:latest).
+- docker build -t my_app:1.0 . — Build an image from the Dockerfile in the current directory (.) and tag it (-t).
+- docker rmi <image_id> — Delete a specific image.
+Debugging and Interaction
+- docker exec -it <container_id> /bin/sh — Open an interactive shell inside a running container (use /bin/bash depending on the image).
+- docker logs -f <container_id> — View and follow live console logs from a container.
+- docker inspect <container_id> — Output detailed JSON metadata about a container (IP address, volume mounts, environment variables).
+- docker stats — Show a live stream of CPU, memory, and network usage for all running containers.
+Docker Compose (Multi-Container)
+- docker compose up -d — Start all services defined in docker-compose.yml in the background.
+- docker compose down — Stop and remove all containers, networks, and default volumes created by up.
+- docker compose logs -f — View live combined logs for all services.
+System Cleanup
+- docker system prune — Remove all stopped containers, dangling networks, and dangling images.
+- docker system prune -a --volumes — Deep clean: removes all unused containers, networks, images (not just dangling), and volumes.
